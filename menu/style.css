@@ -1,0 +1,269 @@
+:root {
+  color-scheme: light;
+  --paper: #E8E0C0;
+  /* High-contrast TV palette; keep text pairs at or above 7:1. */
+  --ink: #12364A;
+  --panel: #DED1AC;
+  --brick: #782E24;
+  --seafoam: #397A73;
+  --ochre: #E4AC55;
+  --price-ink: #38251B;
+  --rule: #12364A70;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  width: 100%; height: 100%; margin: 0; overflow: hidden;
+  background: var(--paper); color: var(--ink);
+  font-family: Helvetica, Arial, sans-serif;
+}
+
+/* Compose at 1080p; app.js fits this entire canvas to either TV. */
+#stage {
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  position: fixed; top: 0; left: 0; width: 1920px; height: 1080px;
+  padding: 28px 44px; overflow: hidden; transform-origin: top left;
+  background: var(--paper); display: grid;
+  grid-template-rows: 80px minmax(0, 1fr); gap: 20px;
+}
+/* Keep setup controls outside the scaled menu, including on smaller TV viewports. */
+.fullscreen-toggle {
+  position: fixed; top: 16px; right: 16px; z-index: 10;
+  padding: 12px 18px; border: 2px solid var(--ink);
+  background: var(--paper); color: var(--ink);
+  font: 700 18px/1.2 Helvetica, Arial, sans-serif;
+  cursor: pointer; opacity: 0; pointer-events: none;
+}
+.fullscreen-toggle.is-visible, .fullscreen-toggle:hover, .fullscreen-toggle:focus-visible {
+  opacity: 1; pointer-events: auto;
+}
+.fullscreen-toggle:focus-visible { outline: 3px solid var(--brick); outline-offset: 4px; }
+.fullscreen-toggle[hidden] { display: none; }
+::backdrop { background: var(--paper); }
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 12px; transform: translateY(-12px) rotate(-2deg);
+}
+.brand { display: flex; align-items: center; gap: 16px; }
+.beacon { flex: 0 0 auto; }
+.brandname {
+  font: italic 700 84px/.95 'Times New Roman', Times, serif;
+  letter-spacing: -4px;
+}
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.menu-columns {
+  display: grid; grid-template-columns: 824px minmax(0, 1fr);
+  gap: 48px;
+  min-width: 0; min-height: 0;
+}
+.section-title {
+  margin: 0; font: italic 700 56px/1.1 'Times New Roman', Times, serif;
+  letter-spacing: -1.5px;
+}
+.tilted-title {
+  transform: rotate(-2deg); transform-origin: left center;
+  text-shadow: 1px 0 var(--brick), -1px 0 var(--seafoam);
+}
+.option-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; }
+.item-name {
+  min-width: 0; margin: 0; font: italic 700 48px/1.04 'Times New Roman', Times, serif;
+  letter-spacing: -1px;
+}
+/* Only authored breaks are allowed. fitMenuText fits wider fonts to these boxes. */
+.item-name, .section-title, .drink-size-heading, .scoop-prices dt,
+.scoop-addons li, .customization-lists li, .customization-lists h2 {
+  min-width: 0; white-space: nowrap;
+}
+.cup-copy .item-name, .waffle-option .item-name { flex: 1; }
+.item-description { margin: 8px 0 0; font: 700 26px/1.25 'Courier New', Courier, monospace; white-space: pre; }
+.item-price {
+  flex: 0 0 auto; white-space: nowrap; color: var(--brick);
+  font: 700 48px/1 'Times New Roman', Times, serif;
+}
+/* Leave room for the name even with wide price digits and cents. */
+.option-heading .item-price { max-width: 30%; }
+.product-photo {
+  display: block; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: normal;
+  transform: scale(var(--photo-scale, 1.06)); transform-origin: 50% 80%;
+  animation: photo-sway 10s ease-in-out infinite;
+}
+.photo-backdrop { position: relative; isolation: isolate; min-height: 0; }
+.photo-backdrop::before, .photo-backdrop::after {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  left: 50%; top: 50%; width: 220px; height: 90%; border-radius: 50%;
+}
+.photo-backdrop::before { background: var(--ochre); opacity: .65; transform: translate(-50%, -50%) rotate(-8deg); }
+.photo-backdrop::after {
+  background: radial-gradient(var(--ink) 1px, transparent 1.2px) 0 0 / 8px 8px;
+  opacity: .16; transform: translate(-42%, -44%) rotate(8deg);
+}
+@keyframes photo-sway {
+  0%, 100% { transform: scale(var(--photo-scale, 1.06)) rotate(-1.2deg); }
+  50% { transform: scale(var(--photo-scale, 1.06)) rotate(1.2deg); }
+}
+/* Screen 1 */
+.scoops-and-drinks {
+  display: grid; grid-template-rows: 266px minmax(0, 1fr);
+  min-width: 0; min-height: 0; gap: 28px;
+}
+.cups-section { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); }
+.cup-row {
+  display: grid; grid-template-columns: 302px minmax(0, 1fr); gap: 44px;
+  align-items: center; padding: 8px; border-bottom: 2px dashed var(--rule);
+  min-width: 0; min-height: 0;
+}
+.cup-copy { min-width: 0; }
+/* Reserve the top of the row for the flag and banner even if the note wraps. */
+.cup-copy.has-banner { align-self: start; padding-top: 84px; }
+.cup-copy .item-description { margin-top: 10px; }
+.cup-style-label {
+  position: absolute; top: -20px; left: 181px;
+  transform: scale(.88); transform-origin: top left;
+  display: flex; align-items: flex-start; gap: 8px;
+}
+.cup-flag { display: block; width: 100px; height: auto; }
+.cup-style-label .cup-style-banner {
+  margin-top: 8px; padding: 6px 12px;
+  white-space: nowrap; transform: rotate(4deg);
+}
+.cup-photo-space { height: 224px; }
+.cup-photo-space::before, .cup-photo-space::after { width: 204px; height: 208px; }
+.cup-row:nth-child(2) .photo-backdrop::before { background: var(--seafoam); opacity: .35; }
+/* Compensate for the transparent headroom in the Belgian cup cutout. */
+.cup-row:first-child .cup-photo { --photo-scale: 1.2; transform-origin: center bottom; animation-delay: -1s; }
+.cup-row:nth-child(2) .cup-photo { animation-delay: -4s; }
+.cup-row:nth-child(3) .cup-photo { --photo-scale: .83; transform-origin: center; }
+.drinks-section { min-width: 0; min-height: 0; }
+.drinks-menu {
+  width: 100%; height: 100%; table-layout: fixed; border-collapse: collapse;
+  font-size: 26px;
+}
+.drinks-menu th, .drinks-menu td { padding: 6px 8px; vertical-align: baseline; }
+.drinks-menu tbody th, .drinks-menu tbody td { padding: 22px 8px; }
+.drinks-menu th { text-align: left; }
+.drinks-menu tr { border-bottom: 2px dashed var(--rule); }
+.drinks-menu .drink-size-heading, .drink-price { width: 128px; text-align: right; }
+.drink-size-heading { font: 700 1em/1.2 Helvetica, Arial, sans-serif; }
+.drink-price .item-price { display: block; font-size: 32px; }
+.drinks-menu .drink-status { vertical-align: top; }
+.menu-sticker.drink-status-banner {
+  display: block; padding: 14px 4px;
+  background: var(--brick); color: var(--paper);
+  font-size: 30px; white-space: nowrap;
+}
+.drink-details { display: flex; align-items: center; gap: 24px; }
+.drink-copy { flex: 1; min-width: 0; }
+.drink-copy .item-description { font-size: 24px; }
+.drink-photo-space { flex: 0 0 150px; height: 156px; }
+.drink-photo-space::before, .drink-photo-space::after { width: 146px; height: 146px; }
+.drink-photo { animation-delay: -8s; }
+.scoops-section { position: relative; padding: 14px 24px; background: var(--panel); transform: rotate(-1deg); }
+.scoops-section .section-title { font-size: 52px; }
+.menu-sticker {
+  margin: 0;
+  border: 2px solid var(--ink); background: var(--ochre);
+  color: var(--price-ink); font: 700 24px/1.15 Helvetica, Arial, sans-serif;
+  text-align: center;
+}
+.winter-sticker {
+  align-self: center; margin-right: auto; padding: 4px 10px;
+  white-space: nowrap; transform: rotate(-4deg);
+}
+.scoop-caption {
+  position: absolute; top: -16px; right: 12px; width: 302px;
+  padding: 10px 14px; transform: rotate(4deg);
+}
+.scoop-prices { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 18px; margin: 8px 0 10px; text-align: center; }
+.scoop-prices dt { font: 700 26px/1.15 Helvetica, Arial, sans-serif; }
+.scoop-prices dd { margin: 3px 0 0; }
+.scoop-price { display: block; font: 700 44px/1 'Times New Roman', Times, serif; color: var(--ink); white-space: nowrap; }
+.scoop-addons { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 18px; padding: 10px 0 0; margin: 0; list-style: none; border-top: 2px dashed var(--rule); text-align: center; }
+.scoop-addons li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; font: 700 24px/1.15 Helvetica, Arial, sans-serif; }
+.scoop-addon-price { font: 700 32px/1 'Times New Roman', Times, serif; color: var(--ink); white-space: nowrap; }
+/* Screen 2 */
+.waffle-screen {
+  display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 24px; min-height: 0;
+}
+.waffle-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.waffle-section {
+  --waffle-art-width: 176px;
+  --waffle-recipe-inset: calc(var(--waffle-art-width) + 20px);
+  display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 22px; min-width: 0;
+}
+.waffle-section > .section-title {
+  font-size: 66px;
+  -webkit-text-stroke: 1px var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: .13em;
+}
+.waffle-section:first-child > .section-title { margin-inline-start: var(--waffle-recipe-inset); }
+.waffle-section:nth-child(2) > .section-title { margin-inline-start: 72px; }
+.waffle-menu {
+  --last-waffle-row: 180px;
+  position: relative; min-width: 0; min-height: 0;
+}
+.waffle-photo-space {
+  position: absolute; inset: 8px auto calc(var(--last-waffle-row) + 8px) 0;
+  width: var(--waffle-art-width);
+}
+.waffle-section:nth-child(2) .waffle-photo-space { top: 30px; bottom: auto; height: 270px; }
+.waffle-photo-space::before, .waffle-photo-space::after { width: 140px; }
+.waffle-section:first-child .photo-backdrop::before { background: var(--seafoam); opacity: .35; }
+.waffle-photo { min-height: 0; animation-delay: -6s; }
+.waffle-section:nth-child(2) .waffle-photo { animation-delay: -2s; }
+.waffle-options {
+  display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)) var(--last-waffle-row);
+  height: 100%; list-style: none; padding: 0; margin: 0;
+}
+.waffle-option {
+  display: flex; flex-direction: column; justify-content: center;
+  min-width: 0; padding: 5px 0; border-bottom: 2px dashed var(--rule);
+}
+/* Give the shared artwork room beside the recipes and the long fourth names the full row. */
+.waffle-option:not(:last-child) { margin-inline-start: var(--waffle-recipe-inset); }
+.waffle-option:last-child {
+  justify-content: start; margin-inline-start: 76px; padding-top: 16px; border-bottom: 0;
+}
+.customization-lists {
+  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px;
+  border-top: 4px double var(--ink); padding: 16px 8px 0;
+}
+.customization-lists h2 {
+  margin: 0 0 10px;
+  font: 700 30px/1.15 Helvetica, Arial, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+.customization-lists ul {
+  --choice-column-width: 19ch;
+  display: grid; gap: 3px 12px; list-style: none; padding: 0; margin: 0;
+  font: 700 26px/1.3 'Courier New', Courier, monospace;
+}
+ul.sauce-list {
+  --choice-column-width: min(19ch, 31%);
+  grid-template-columns: var(--choice-column-width) minmax(0, max-content) var(--choice-column-width);
+  column-gap: 104px;
+  grid-template-rows: repeat(3, auto); grid-auto-flow: column;
+}
+.sauce-list li { display: flex; align-items: baseline; padding-inline-end: 8px; }
+.sauce-list .recommendation-star { margin-inline-start: auto; }
+.topping-list { grid-template-columns: repeat(2, min(var(--choice-column-width), 48%)); }
+.recommendation-star { color: var(--brick); font-size: 1.25em; line-height: 0; }
+.recommendation-legend { margin: 8px 0 0; font: 700 26px/1.25 'Courier New', Courier, monospace; }
+@media (prefers-reduced-motion: reduce) {
+  .product-photo { animation: none; }
+}
+
+body.launcher { overflow: auto; }
+.launcher main { max-width: 64rem; margin: auto; padding: 6vh 5vw; }
+.launcher header { font: bold italic clamp(1.6rem, 3vw, 3rem) Georgia, serif; padding-bottom: .5em; border-bottom: 5px double; }
+.launcher h1 { font: bold italic clamp(2.4rem, 5vw, 5rem) Georgia, serif; margin: .55em 0; }
+.launcher nav { display: grid; gap: 1rem; }
+.launcher a { display: flex; gap: 1em; align-items: center; color: var(--ink); background: var(--panel); padding: .4em .7em; border: 2px solid; text-decoration: none; font-size: clamp(1.3rem, 3vw, 2.6rem); font-weight: bold; }
+.launcher a:focus { outline: 4px solid var(--ink); outline-offset: 3px; background: var(--ochre); }
+.launcher img { width: 3em; height: 3em; object-fit: contain; }
+.launcher p { font-size: clamp(1rem, 2vw, 1.6rem); }
