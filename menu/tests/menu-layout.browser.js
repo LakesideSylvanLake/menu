@@ -103,7 +103,7 @@ test('TVs recover under a Pages subpath after missing scripts, styles and artwor
   const { chromium } = require('playwright');
   const browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL });
   t.after(() => browser.close());
-  const base = 'http://127.0.0.1/lakeside-menu/menu/';
+  const base = 'http://127.0.0.1/menu/menu/';
   for (const screen of [1, 2]) {
     const page = await browser.newPage();
     const errors = [];

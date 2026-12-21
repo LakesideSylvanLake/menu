@@ -4,16 +4,16 @@ Run the commands below from `menu/` (`cd menu` from the repository root).
 
 Two independent 1920 × 1080 landscape menu pages for Lakeside Convenience.
 
-Open https://emadabdallah16.github.io/lakeside-menu/menu/ on each TV. Choose a menu with the arrows and press OK, then press OK on **Enter fullscreen**. To switch menus, exit fullscreen and use browser Back. Each TV navigates independently.
+Open https://lakesidesylvanlake.github.io/menu/ on each TV. Choose a menu with the arrows and press OK, then press OK on **Enter fullscreen**. To switch menus, exit fullscreen and use browser Back. Each TV navigates independently.
 
 To add a screen, place its standalone page and assets in a new folder (for example, `menus/summer/index.html`). Add a link inside the navigation in `index.html` using that relative path and the menu name. The home screen automatically includes the link in remote navigation.
 
-- TV 1: https://emadabdallah16.github.io/lakeside-menu/menu/screen1.html
-- TV 2: https://emadabdallah16.github.io/lakeside-menu/menu/screen2.html
+- TV 1: https://lakesidesylvanlake.github.io/menu/screen1.html
+- TV 2: https://lakesidesylvanlake.github.io/menu/screen2.html
 
 ### Existing bookmarks
 
-No bookmark changes are needed. The [original homepage](https://emadabdallah16.github.io/lakeside-menu/) opens the chooser. The original [TV 1](https://emadabdallah16.github.io/lakeside-menu/screen1.html) and [TV 2](https://emadabdallah16.github.io/lakeside-menu/screen2.html) links open their respective screens directly. The homepage also supports `?screen=1` and `?screen=2`.
+Replace bookmarks on the former personal GitHub Pages domain with the organization links above. The organization homepage supports `?screen=1` and `?screen=2`.
 
 Keep `index.html`, `screen1.html`, and `screen2.html` at the repository root as redirects. To test old links locally, start the HTTP server from the repository root.
 
