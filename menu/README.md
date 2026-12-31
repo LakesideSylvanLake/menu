@@ -19,7 +19,7 @@ Keep `index.html`, `screen1.html`, and `screen2.html` at the repository root as 
 
 ## Printed menu
 
-[Download the dessert menu (v2, PDF)](../print/lakeside-dessert-menu-v2.pdf).
+[Download the dessert menu (v3, PDF)](../print/lakeside-dessert-menu-v3.pdf).
 Print single-sided on US Letter paper in portrait at 100%.
 See the [print build and revision instructions](../AGENTS.md#printed-dessert-menu).
 

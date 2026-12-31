@@ -7,4 +7,4 @@ Open the [menu chooser](https://lakesidesylvanlake.github.io/menu/) on either TV
 
 Replace bookmarks on the former personal GitHub Pages domain once. The organization links above forward to the corresponding pages in `menu/`.
 
-[Menu setup, editing, tests and exports](menu/README.md) · [Printed dessert menu (v2)](print/lakeside-dessert-menu-v2.pdf) · [Print build instructions](AGENTS.md#printed-dessert-menu)
+[Menu setup, editing, tests and exports](menu/README.md) · [Printed dessert menu (v3)](print/lakeside-dessert-menu-v3.pdf) · [Print build instructions](AGENTS.md#printed-dessert-menu)
